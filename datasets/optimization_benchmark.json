@@ -1,0 +1,267 @@
+{
+  "schema_version": "forecast-optimizer-benchmark-v1",
+  "evaluation_protocol": "5-Fold Out-of-Book Grouped Cross-Validation by case_slug (zero book/author leakage)",
+  "corpus_counts": {
+    "independent_works": 311,
+    "total_candidates": 26532,
+    "scored_forecasts": 22882,
+    "decided_forecasts": 18044,
+    "excluded_nonforecasts": 3650,
+    "publication_year_span": "1531-2026"
+  },
+  "models": {
+    "M0_Uniform_Marginal_Prior": {
+      "brier_5class": 0.7482,
+      "logloss_5class": 1.4787,
+      "ece_unresolved": 0.034,
+      "decided_brier_4class": 0.6575,
+      "decided_logloss_4class": 1.208,
+      "decided_ordinal_rps": 0.1714,
+      "decided_ece_directional": 0.0011,
+      "decided_ece_error": 0.0029
+    },
+    "M1_Static_Horizon_Explicit_Table": {
+      "brier_5class": 0.7149,
+      "logloss_5class": 1.4013,
+      "ece_unresolved": 0.0304,
+      "decided_brier_4class": 0.6355,
+      "decided_logloss_4class": 1.1542,
+      "decided_ordinal_rps": 0.1681,
+      "decided_ece_directional": 0.0343,
+      "decided_ece_error": 0.0098
+    },
+    "M2_Hierarchical_Empirical_Bayes": {
+      "brier_5class": 0.7406,
+      "logloss_5class": 1.4359,
+      "ece_unresolved": 0.0792,
+      "decided_brier_4class": 0.6639,
+      "decided_logloss_4class": 1.1709,
+      "decided_ordinal_rps": 0.1755,
+      "decided_ece_directional": 0.1145,
+      "decided_ece_error": 0.016
+    },
+    "M3_Regularized_GLMM_NoHist_Ablation": {
+      "brier_5class": 0.6816,
+      "logloss_5class": 1.3229,
+      "ece_unresolved": 0.028,
+      "decided_brier_4class": 0.6189,
+      "decided_logloss_4class": 1.101,
+      "decided_ordinal_rps": 0.1658,
+      "decided_ece_directional": 0.0454,
+      "decided_ece_error": 0.0196
+    },
+    "M4_Regularized_GLMM_Full_Hist_Lenses": {
+      "brier_5class": 0.6782,
+      "logloss_5class": 1.3163,
+      "ece_unresolved": 0.0345,
+      "decided_brier_4class": 0.6205,
+      "decided_logloss_4class": 1.1149,
+      "decided_ordinal_rps": 0.167,
+      "decided_ece_directional": 0.0527,
+      "decided_ece_error": 0.0255
+    },
+    "M5_HistXGBoost_Direct_5Class": {
+      "brier_5class": 0.6727,
+      "logloss_5class": 1.2931,
+      "ece_unresolved": 0.0357,
+      "decided_brier_4class": 0.6133,
+      "decided_logloss_4class": 1.0904,
+      "decided_ordinal_rps": 0.1652,
+      "decided_ece_directional": 0.033,
+      "decided_ece_error": 0.0052
+    },
+    "M6_TwoStage_Censored_HistXGBoost": {
+      "brier_5class": 0.6701,
+      "logloss_5class": 1.2907,
+      "ece_unresolved": 0.0313,
+      "decided_brier_4class": 0.611,
+      "decided_logloss_4class": 1.0895,
+      "decided_ordinal_rps": 0.1646,
+      "decided_ece_directional": 0.0338,
+      "decided_ece_error": 0.0052
+    },
+    "M7_Calibrated_LogLinear_SuperLearner": {
+      "brier_5class": 0.6683,
+      "logloss_5class": 1.2866,
+      "ece_unresolved": 0.0347,
+      "decided_brier_4class": 0.6094,
+      "decided_logloss_4class": 1.0862,
+      "decided_ordinal_rps": 0.164,
+      "decided_ece_directional": 0.0283,
+      "decided_ece_error": 0.0073
+    }
+  },
+  "selected_production_architecture": "M7_Calibrated_LogLinear_SuperLearner",
+  "ensemble_weights": {
+    "Hierarchical_Empirical_Bayes": 0.06,
+    "Regularized_GLMM_Hist_Lenses": 0.25,
+    "HistXGBoost_Direct_5Class": 0.27,
+    "TwoStage_Censored_HistXGBoost": 0.42,
+    "temperature_T": 1.01
+  },
+  "cmh_stratified_method_and_trap_effects": {
+    "m_constraint_ledger": {
+      "n_positive": 2200,
+      "delta_strict_pp": 1.67,
+      "delta_trend_pp": -4.48,
+      "delta_partial_pp": 0.05,
+      "delta_error_pp": 2.75,
+      "delta_directional_pp": -2.8
+    },
+    "m_institutional_incentive": {
+      "n_positive": 855,
+      "delta_strict_pp": 0.4,
+      "delta_trend_pp": -3.79,
+      "delta_partial_pp": 2.34,
+      "delta_error_pp": 1.04,
+      "delta_directional_pp": -3.39
+    },
+    "m_geopolitical_chassis": {
+      "n_positive": 875,
+      "delta_strict_pp": 0.91,
+      "delta_trend_pp": 0.29,
+      "delta_partial_pp": -0.79,
+      "delta_error_pp": -0.4,
+      "delta_directional_pp": 1.19
+    },
+    "m_functional_diffusion": {
+      "n_positive": 1566,
+      "delta_strict_pp": 4.04,
+      "delta_trend_pp": -1.77,
+      "delta_partial_pp": 0.63,
+      "delta_error_pp": -2.9,
+      "delta_directional_pp": 2.27
+    },
+    "m_risk_fragility": {
+      "n_positive": 864,
+      "delta_strict_pp": -1.31,
+      "delta_trend_pp": -0.69,
+      "delta_partial_pp": 2.59,
+      "delta_error_pp": -0.6,
+      "delta_directional_pp": -1.99
+    },
+    "m_conditional_scenario": {
+      "n_positive": 7131,
+      "delta_strict_pp": -8.51,
+      "delta_trend_pp": 0.39,
+      "delta_partial_pp": 10.74,
+      "delta_error_pp": -2.63,
+      "delta_directional_pp": -8.11
+    },
+    "s_unanchored_hard_number": {
+      "n_positive": 1860,
+      "delta_strict_pp": -6.92,
+      "delta_trend_pp": 0.95,
+      "delta_partial_pp": 5.92,
+      "delta_error_pp": 0.05,
+      "delta_directional_pp": -5.97
+    },
+    "s_cross_layer_utopian_jump": {
+      "n_positive": 14,
+      "delta_strict_pp": -32.76,
+      "delta_trend_pp": 43.69,
+      "delta_partial_pp": -1.03,
+      "delta_error_pp": -9.91,
+      "delta_directional_pp": 10.94
+    },
+    "s_linear_rate_extrapolation": {
+      "n_positive": 73,
+      "delta_strict_pp": -3.89,
+      "delta_trend_pp": -7.66,
+      "delta_partial_pp": 9.27,
+      "delta_error_pp": 2.28,
+      "delta_directional_pp": -11.55
+    },
+    "s_compound_claim": {
+      "n_positive": 1245,
+      "delta_strict_pp": -2.79,
+      "delta_trend_pp": 0.22,
+      "delta_partial_pp": 3.49,
+      "delta_error_pp": -0.92,
+      "delta_directional_pp": -2.57
+    },
+    "s_comparative_surpass": {
+      "n_positive": 1062,
+      "delta_strict_pp": -2.3,
+      "delta_trend_pp": 1.1,
+      "delta_partial_pp": 0.09,
+      "delta_error_pp": 1.11,
+      "delta_directional_pp": -1.2
+    },
+    "ix_anchored_explicit": {
+      "n_positive": 1436,
+      "delta_strict_pp": 2.9,
+      "delta_trend_pp": -5.7,
+      "delta_partial_pp": 2.47,
+      "delta_error_pp": 0.32,
+      "delta_directional_pp": -2.8
+    },
+    "ix_unanchored_explicit": {
+      "n_positive": 5245,
+      "delta_strict_pp": -2.91,
+      "delta_trend_pp": 5.81,
+      "delta_partial_pp": -2.54,
+      "delta_error_pp": -0.36,
+      "delta_directional_pp": 2.89
+    },
+    "ix_surpass_explicit_no_ledger": {
+      "n_positive": 402,
+      "delta_strict_pp": 0.02,
+      "delta_trend_pp": 0.05,
+      "delta_partial_pp": -0.26,
+      "delta_error_pp": 0.2,
+      "delta_directional_pp": 0.06
+    },
+    "ix_heavy_short_explicit_no_ledger": {
+      "n_positive": 37,
+      "delta_strict_pp": -5.53,
+      "delta_trend_pp": -4.98,
+      "delta_partial_pp": 5.43,
+      "delta_error_pp": 5.09,
+      "delta_directional_pp": -10.52
+    }
+  },
+  "top_xgboost_feature_gains": {
+    "span_exceeds_window": 5267.122,
+    "is_classical": 5174.638,
+    "log_win": 4168.895,
+    "m_conditional_scenario": 3982.516,
+    "pit_dir_rate": 2895.497,
+    "pit_err_rate": 2606.824,
+    "pit_strict_rate": 2536.656,
+    "text_len": 1671.723,
+    "aut_国际机构与政府智库": 1393.58,
+    "log_span": 1310.018,
+    "pit_unres_rate": 1049.937,
+    "is_explicit": 868.94,
+    "hist_geo_stress": 839.415,
+    "hist_data_infra": 798.318,
+    "hist_tech_frenzy": 693.125,
+    "short_window": 597.974,
+    "hist_trailing_growth": 572.402,
+    "dom_AI与奇点前沿": 506.737,
+    "dom_科幻推演与乌托邦/反乌托邦": 481.771,
+    "has_parsed_span": 476.758,
+    "aut_地缘与社科政治学者": 432.193,
+    "dom_人口、能源、资源与生态": 416.256,
+    "ix_unanchored_explicit": 362.613,
+    "hist_scarcity_shock": 331.968,
+    "dom_科技、商业与产业颠覆": 287.452,
+    "ix_short_tech": 257.011,
+    "aut_政治家与战略实务者": 200.314,
+    "hist_is_modern_post2000": 175.883,
+    "aut_经济学家与金融投资人": 139.043,
+    "aut_科技商业思想家与产业实践者": 132.027,
+    "ultra_long_window": 130.086,
+    "dom_地缘政治与国际秩序": 128.651,
+    "aut_古典思想家与科幻/乌托邦作家": 112.139,
+    "m_functional_diffusion": 92.643,
+    "s_authoritative_source_named": 58.114,
+    "mid_long_window": 49.28,
+    "dom_社会结构、制度、文化与教育": 38.696,
+    "ix_measurable_x_infra": 36.947,
+    "m_constraint_ledger": 36.834,
+    "hist_is_pre_modern": 34.435
+  },
+  "training_wall_seconds": 785.87
+}

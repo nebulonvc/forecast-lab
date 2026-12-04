@@ -1,0 +1,26 @@
+# Python & runtime caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+!toolkit/tests/*
+
+# Temporary files & OS metadata
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local personal working caches
+my-forecasts/input/
+my-forecasts/output/parallel_run/
+my-forecasts/output/review/api/
+my-forecasts/output/search_verify/
