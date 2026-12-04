@@ -12,7 +12,7 @@
 
 ```sh
 python3 toolkit/verify_prediction.py \
-  --case cases/america-against-america \
+  --case my-forecasts \
   --claim-id txt-1c4066fc0c-000188277-000188300 \
   --claim-id txt-1c4066fc0c-000208790-000208831 \
   --prepare-only
@@ -22,7 +22,7 @@ python3 toolkit/verify_prediction.py \
 
 ```sh
 python3 toolkit/verify_prediction.py \
-  --case cases/america-against-america \
+  --case my-forecasts \
   --claim-id txt-1c4066fc0c-000188277-000188300 \
   --claim-id txt-1c4066fc0c-000208790-000208831 \
   --workers 2 --budget-cny 1 --exa-budget-usd 0.10 \
@@ -36,11 +36,11 @@ python3 toolkit/verify_prediction.py \
 
 ```sh
 python3 toolkit/verify_prediction.py \
-  --case cases/america-against-america --unresolved \
+  --case my-forecasts --unresolved \
   --workers 8 --budget-cny 10 --exa-budget-usd 3 \
   --key-file "$HOME/.config/forecast-lab/deepseek.key" \
   --exa-key-file "$HOME/.config/forecast-lab/exa.key" \
-  --output-dir cases/america-against-america/output/search_verify/batch-01
+  --output-dir my-forecasts/output/search_verify/batch-01
 ```
 
 默认运行目录是案例下的 `output/search_verify/`，已加入gitignore。新一轮使用新的 `--output-dir`。同一目录只允许一个命令行进程，模型、范围、预算或任务配置变化须新建目录。调用函数的程序应自行持有跨进程目录锁。
