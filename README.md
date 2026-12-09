@@ -302,6 +302,16 @@ python3 toolkit/forecast_optimizer.py optimize \
 
 ---
 
+### 四、社区衍生：可视化桌面工作台（零代码开箱即用）
+
+对于不熟悉命令行、Python 或 MCP 配置的读者（如投资人、战略研究者与深度阅读者），社区基于本仓库公开的 `SuperLearner` 校准模型、12 次技术浪潮图谱与 14 幅实证图表，封装了**可本地运行的桌面端交互工作台（基于 [Floatboat](https://floatboat.ai/zh/workbenchstore/forecast-lab-signal-noise-studio)）**：
+
+- **零配置开箱即用**：免装 Python / Git / MCP，打开即可交互使用「大师罗盘与同档四象限」「Super-Learner 方法优化器」「150 年 Bass S 曲线滑块反演」「SHA-256 预测账本与三轴贝叶斯复盘」「Polymarket 历史截点纯盲测」五大模块。
+- **内置 AI 副驾与闭环复盘**：支持按 Super-Learner 处方一键改写命题（Diff 对比）、正反双向搜证草案、到期结案个人成绩单与 Markdown 复盘报告导出。
+- **免费体验入口**：[在 Floatboat 工作台市场一键打开 · Forecast Lab Studio](https://floatboat.ai/zh/workbenchstore/forecast-lab-signal-noise-studio)（免费社区衍生封装，完整遵循原仓署名与协议，不含任何私有研究库明细，个人账本仅存储在用户本机 SQLite）。
+
+---
+
 ## 接入预测账本系统、自动事实核查与市场回测
 
 完成预测方法的校准与寻优后，下一步是将预测纳入长期账本持续追踪核对。本项目提供**两种账本运行模式**，可按使用场景任选：
