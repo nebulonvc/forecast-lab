@@ -3,7 +3,7 @@
 欢迎来到 **Forecast Lab（信号与噪音：可复盘的预测实验室）**！
 当你（Claude Code、Antigravity、Cursor、Codex、Gemini CLI 等编码与研究 Agent）在本仓库协助用户时，请严格遵循以下方法论与工程纪律。
 
-> **开源边界说明**：本公开仓库聚焦**宏观实证结论、预测方法论、预训练校准模型与个人预测空框架**；底层 311 部著作的逐条预测原文、一手证据存档与全量榜单数据保留在私有研究库中，不随本仓库分发。
+> **开源边界说明**：本公开仓库聚焦**宏观实证结论、预测方法论、预训练校准模型与个人预测空框架**；底层 394 部著作的逐条预测原文、一手证据存档与全量榜单数据保留在私有研究库中，不随本仓库分发。
 
 ---
 
@@ -15,7 +15,7 @@
 - **七步预测法与八大场景透镜速查表**：[`docs/03-data-and-forecasting-guide.md`](docs/03-data-and-forecasting-guide.md)
 - **个人定期预测工作流**：[`docs/04-fork-and-agent-workflow.md`](docs/04-fork-and-agent-workflow.md) 及专用技能 [`.agents/skills/forecast-tracker/SKILL.md`](.agents/skills/forecast-tracker/SKILL.md)
 - **零代码智能体接入、动态方法包与 Polymarket 回测**：远程接入协议 [`AGENT_SETUP.md`](AGENT_SETUP.md)、实战指南 [`docs/05-quickstart-onboarding-and-polymarket.md`](docs/05-quickstart-onboarding-and-polymarket.md)、动态方法源 [`method-pack/manifest.json`](method-pack/manifest.json) 及接入技能 [`.agents/skills/forecast-onboarding/SKILL.md`](.agents/skills/forecast-onboarding/SKILL.md)
-- **数据驱动的预测方法优化（MCP & Skill）**：[`docs/06-forecast-method-optimization.md`](docs/06-forecast-method-optimization.md)、MCP 服务 [`toolkit/forecast_mcp.py`](toolkit/forecast_mcp.py) 及优化技能 [`.agents/skills/forecast-optimizer/SKILL.md`](.agents/skills/forecast-optimizer/SKILL.md)
+- **数据驱动的预测方法优化与跨度×领域路由（MCP & Skill）**：[`docs/06-forecast-method-optimization.md`](docs/06-forecast-method-optimization.md)、零泄密盲测与路由校准指南 [`docs/12-zero-leakage-routing-and-calibration.md`](docs/12-zero-leakage-routing-and-calibration.md)、路由与校准工作流 [`toolkit/forecast_workflow.py`](toolkit/forecast_workflow.py)、MCP 服务 [`toolkit/forecast_mcp.py`](toolkit/forecast_mcp.py) 及优化技能 [`.agents/skills/forecast-optimizer/SKILL.md`](.agents/skills/forecast-optimizer/SKILL.md)
 - **半导体预测的落地规程**：[`docs/09-semiconductor-forecast-framework.md`](docs/09-semiconductor-forecast-framework.md)
 
 ---

@@ -25,6 +25,7 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 import forecast_optimizer as fo  # noqa: E402
+import forecast_workflow as fw  # noqa: E402
 import periodic_tracker as pt  # noqa: E402
 import pipeline as pl  # noqa: E402
 
@@ -38,8 +39,8 @@ TOOLS_SPEC: list[dict[str, Any]] = [
         "name": "optimize_forecast",
         "description": (
             "Audit a draft prediction and optimize its forecasting method, counter-lens, and commitment "
-            "hardness using Forecast Lab's Super-Learner trained on 311 works (22,882 predictions, "
-            "18,044 decided verdicts, 3,650 non-forecasts, and t_0 macro-historical regimes)."
+            "hardness using Forecast Lab's Super-Learner trained on 394 works (31,661 predictions, "
+            "25,486 decided verdicts, 4,581 non-forecasts, and t_0 macro-historical regimes)."
         ),
         "inputSchema": {
             "type": "object",
@@ -236,12 +237,66 @@ TOOLS_SPEC: list[dict[str, Any]] = [
         ),
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "route_forecast_workflow",
+        "description": (
+            "Route an incoming forecasting question into its optimal (Horizon Tier T1-T4 x 7 Vertical Domain "
+            "Plugins x Target Scope) workflow, returning dominant drivers, muted noise variables, mandatory t0 "
+            "parameters to fetch, 4-step quadrant playbook, adversarial Red-Team counter-prompt, and 394-book base rates."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "statement": {"type": "string", "description": "Incoming forecasting question or draft thesis."},
+                "domain": {"type": "string", "description": "Optional domain hint."},
+                "horizon": {"type": "string", "description": "Optional horizon text, e.g. '2026-2028'."},
+                "target_years": {"type": "number", "description": "Optional numeric horizon in years."},
+                "scope": {"type": "string", "description": "Optional denominator/measurement scope."},
+                "as_of_date": {"type": "string", "description": "Optional ISO evaluation baseline date YYYY-MM-DD."},
+                "current_penetration": {"type": "number", "description": "Optional current penetration share in (0, 1)."},
+                "target_penetration": {"type": "number", "description": "Optional target penetration share in (0, 1)."},
+                "output_format": {"type": "string", "enum": ["both", "json", "markdown"]},
+            },
+            "required": ["statement"],
+        },
+    },
+    {
+        "name": "calibrate_forecast_probability",
+        "description": (
+            "Calibrate a raw event probability estimate p_raw in (0, 1) using Forecast Lab's Walk-Forward "
+            "Level-1 Meta-Calibrator (fusing raw probability with 394-book SuperLearner reference-class base rates, "
+            "horizon uncertainty shrinkage, and bidirectional support/counter evidence balance)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "statement": {"type": "string", "description": "Forecasting question or operationalized statement."},
+                "raw_probability": {"type": "number", "description": "Raw subjective or LLM probability in (0, 1)."},
+                "domain": {"type": "string", "description": "Optional domain hint."},
+                "horizon": {"type": "string", "description": "Optional horizon text."},
+                "target_years": {"type": "number", "description": "Optional numeric horizon in years."},
+                "scope": {"type": "string", "description": "Optional statistical scope."},
+                "support_evidence_count": {"type": "integer", "description": "Number of verified primary supporting evidence items."},
+                "counter_evidence_count": {"type": "integer", "description": "Number of verified counter/friction evidence items."},
+            },
+            "required": ["statement", "raw_probability"],
+        },
+    },
+    {
+        "name": "get_blind_workflow_ablation",
+        "description": (
+            "Return the Zero-Leakage Blind Sandbox 4-Arm Ablation report (Arm A Naive vs Arm B Uniform vs "
+            "Arm C Horizon-Domain Router vs Arm D Walk-Forward Calibrated, plus Market Consensus comparison, "
+            "Paired Cluster-Block Bootstrap p-values, and Level-2 LoRA-RLVR Post-Training Go/No-Go gate)."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
+    },
 ]
 
 RESOURCES_SPEC: list[dict[str, Any]] = [
     {
         "uri": "forecast-lab://benchmark/out-of-book-cv",
-        "name": "Out-of-Book 5-Fold Cross-Validation Benchmark (22,882 Forecasts)",
+        "name": "Out-of-Book 5-Fold Cross-Validation Benchmark (31,661 Forecasts)",
         "description": "Empirical proper scoring rule comparison (Brier, LogLoss, RPS, ECE) across 7 academic models.",
         "mimeType": "application/json",
     },
@@ -418,6 +473,48 @@ class ForecastMCPServer:
                 _, data = fo.train_and_benchmark(repo_root=self.repo_root, save=True)
             return {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}], "isError": False}
 
+        if name == "route_forecast_workflow":
+            router = fw.HorizonDomainRouter(self.engine)
+            res = router.route(
+                statement=arguments["statement"],
+                domain=arguments.get("domain", ""),
+                horizon=arguments.get("horizon", ""),
+                target_years=arguments.get("target_years"),
+                scope=arguments.get("scope", ""),
+                as_of_date=arguments.get("as_of_date"),
+                current_penetration=arguments.get("current_penetration"),
+                target_penetration=arguments.get("target_penetration"),
+            )
+            fmt = arguments.get("output_format", "both")
+            contents = []
+            if fmt in ("both", "markdown"):
+                contents.append({"type": "text", "text": fw.format_route_markdown(res)})
+            if fmt in ("both", "json"):
+                contents.append({"type": "text", "text": json.dumps(res, ensure_ascii=False, indent=2)})
+            return {"content": contents, "isError": False}
+
+        if name == "calibrate_forecast_probability":
+            sandbox = fw.BlindEvaluationSandbox(repo_root=self.repo_root)
+            res = sandbox.calibrate_live_probability(
+                statement=arguments["statement"],
+                raw_probability=float(arguments["raw_probability"]),
+                domain=arguments.get("domain", ""),
+                horizon=arguments.get("horizon", ""),
+                target_years=arguments.get("target_years"),
+                scope=arguments.get("scope", ""),
+                support_evidence_count=int(arguments.get("support_evidence_count", 1)),
+                counter_evidence_count=int(arguments.get("counter_evidence_count", 1)),
+            )
+            return {"content": [{"type": "text", "text": json.dumps(res, ensure_ascii=False, indent=2)}], "isError": False}
+
+        if name == "get_blind_workflow_ablation":
+            wpath = self.repo_root / "datasets" / "workflow_routing_benchmark.json"
+            if wpath.is_file():
+                data = json.loads(wpath.read_text(encoding="utf-8"))
+            else:
+                data = fw.save_workflow_benchmark(repo_root=self.repo_root, out_path=wpath)
+            return {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}], "isError": False}
+
         raise ValueError(f"Unknown tool: {name}")
 
     def read_resource(self, uri: str) -> dict[str, Any]:
@@ -455,11 +552,11 @@ class ForecastMCPServer:
             prompt_text = (
                 f"用户提出了以下预测想法：\n「{idea}」（领域提示：{dom or '自动识别'}）。\n\n"
                 "请严格执行 Forecast Lab 数据驱动优化闭环（铁律：最终交付的预测必须把【预测方法与推导链】完整写出来，绝不只给裸结论或单一概率）：\n"
-                "1. 先调用 `optimize_forecast` 工具，获取该草案的样本外校准概率分布、可操作化缺口、命中的高赔率噪音陷阱，以及基于 22,882 条历史预测优选出的最佳「主方法 + 四步推导链 + 反校验透镜 + 承诺硬度」与边际改善幅度。\n"
+                "1. 先调用 `optimize_forecast` 工具，获取该草案的样本外校准概率分布、可操作化缺口、命中的高赔率噪音陷阱，以及基于 31,661 条历史预测优选出的最佳「主方法 + 四步推导链 + 反校验透镜 + 承诺硬度」与边际改善幅度。\n"
                 "2. 结合返回的成功先例（H编号）与大师翻车反例（M编号），帮用户把原想法收敛为完整的《终局预测卡》，必须显式包含：\n"
                 "   - **可核验预测承诺**（主体、对象、量词、含分母可测指标、唯一权威数据源、明确期限）；\n"
                 "   - **显式预测方法与四步推导链**（写明采用哪套主方法、基期存量/流量/激励约束怎么算出该结论、配了什么反校验透镜对冲盲区、为何匹配当前承诺硬度）；\n"
-                "   - **22,882 库校准先验概率**与**定期领先指标 + 明确证伪阈值**。\n"
+                "   - **31,661 库校准先验概率**与**定期领先指标 + 明确证伪阈值**。\n"
                 "3. 再次调用 `optimize_forecast` 验证改写后版本的校准严格胜率提升与错误率下降，展示前后对比表；确认后调用 `register_optimized_forecast`（传入 `method_derivation`）冻结入库。"
             )
             return {
@@ -509,7 +606,7 @@ class ForecastMCPServer:
                     },
                     "instructions": (
                         "Use optimize_forecast before drafting or registering any prediction to calibrate "
-                        "probabilities against 22,882 historical forecasts and select the optimal reasoning method."
+                        "probabilities against 31,661 historical forecasts and select the optimal reasoning method."
                     ),
                 }
                 return {"jsonrpc": "2.0", "id": msg_id, "result": result}
@@ -614,7 +711,7 @@ def run_self_test() -> int:
     })
     assert init_resp and init_resp["result"]["serverInfo"]["name"] == SERVER_NAME
     tools_resp = srv.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
-    assert tools_resp and len(tools_resp["result"]["tools"]) == 7
+    assert tools_resp and len(tools_resp["result"]["tools"]) == 10
     call_resp = srv.handle_request({
         "jsonrpc": "2.0",
         "id": 3,
@@ -632,6 +729,24 @@ def run_self_test() -> int:
     parsed = json.loads(call_resp["result"]["content"][0]["text"])
     assert "recommended_optimization" in parsed
     assert parsed["tech_differentiation_audit"]["differentiation_verdict_code"] == "extreme_overreach"
+
+    route_resp = srv.handle_request({
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+            "name": "route_forecast_workflow",
+            "arguments": {
+                "statement": "美联储是否会在下季度FOMC会议降息25bp？",
+                "target_years": 0.25,
+                "output_format": "json",
+            },
+        },
+    })
+    assert route_resp and not route_resp["result"]["isError"]
+    route_parsed = json.loads(route_resp["result"]["content"][0]["text"])
+    assert route_parsed["triage_coordinates"]["horizon_tier_id"] == "T1_micro_event"
+    assert route_parsed["triage_coordinates"]["domain_plugin_id"] == "macro_central_bank_markets"
     print(json.dumps({"self_test": "passed", "tools_registered": len(tools_resp["result"]["tools"])}, ensure_ascii=False))
     return 0
 

@@ -11,7 +11,7 @@ Academic foundations implemented (pure Python 3.11+ standard library, zero exter
    Gradient-Boosted Decision Trees (Friedman 2001; Chen & Guestrin 2016; Ke et al. 2017).
 4. Stratified Cochran-Mantel-Haenszel (CMH) & L2-Regularized GLMM deconfounded estimation
    of the 6 Signal Method Archetypes and 5 Noise Failure Traps, anchored on 170 works
-   (22,882 forecasts, 18,044 decided outcomes, 3,650 excluded non-forecasts, and t_0
+   (31,661 forecasts, 25,486 decided outcomes, 4,581 excluded non-forecasts, and t_0
    macro-historical structural regimes from 1531 to 2026).
 5. Log-Linear Opinion Pooling & Temperature Scaling Calibration (Genest & Zidek 1986;
    Bates & Granger 1969; Satopaa, Baron, Foster, Mellers, Tetlock & Ungar 2014;
@@ -668,7 +668,7 @@ def extract_features(
 
 
 def load_training_corpus(repo_root: Path = REPO_ROOT) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Load all 22,882 forecasts + 3,650 non-forecasts across 311 works + 330 curated gold cases."""
+    """Load all 31,661 forecasts + 4,581 non-forecasts across 394 works + 330 curated gold cases."""
     summary_csv = repo_root / "datasets" / "all_cases_summary.csv"
     with open(summary_csv, encoding="utf-8-sig") as f:
         summary_rows = list(csv.DictReader(f))
@@ -1236,7 +1236,7 @@ class HistXGBoostMulticlass:
 def compute_cmh_stratified_effects(forecasts: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
     """Cochran-Mantel-Haenszel (CMH) stratified log-odds & percentage-point effects
     controlling for (domain, horizon_bucket, horizon_source) with inverse-sqrt book-cluster
-    weights across the 18,044 decided forecasts (eliminating Simpson's paradox & single-book dominance).
+    weights across the 25,486 decided forecasts (eliminating Simpson's paradox & single-book dominance).
     """
     decided = [r for r in forecasts if r["verdict"] != "暂无法判断"]
     book_n = collections.Counter(r["case_slug"] for r in decided)
@@ -1898,7 +1898,7 @@ class ForecastOptimizerEngine:
             f"  - **反校验透镜（防盲区对冲）**：{counter_lens.strip() or best['recommended_counter_lens']}",
             f"  - **承诺硬度选择依据**：{best['commitment_label']}",
             *tech_card_lines,
-            f"- **全库 {self.bundle.get('trained_on_forecasts', 22882):,} 条预测校准先验**：严格胜率 `{b_o4['正确']:.1%}` ｜ 方向命中率 `{(b_o4['正确'] + b_o4['趋势符合']):.1%}` ｜ 部分符合 `{b_o4['部分符合']:.1%}` ｜ 错误风险 `{b_o4['错误']:.1%}`",
+            f"- **全库 {self.bundle.get('trained_on_forecasts', 31661):,} 条预测校准先验**：严格胜率 `{b_o4['正确']:.1%}` ｜ 方向命中率 `{(b_o4['正确'] + b_o4['趋势符合']):.1%}` ｜ 部分符合 `{b_o4['部分符合']:.1%}` ｜ 错误风险 `{b_o4['错误']:.1%}`",
             f"- **定期追踪领先指标**：{leading_indicators.strip() or best['leading_indicator_template']}",
             f"- **明确证伪条件（三轴结算红线）**：{falsification.strip() or '<明确推翻本预测的定量反证阈值>'}",
         ])

@@ -1,0 +1,377 @@
+{
+  "schema_version": "forecast-workflow-routing-benchmark-v1",
+  "anti_leakage_guarantees": {
+    "outcome_keys_physically_stripped_before_inference": true,
+    "archivist_point_in_time_hygiene_verified": true,
+    "track2_leakage_probe_zero_violations": true,
+    "walk_forward_strict_inequality": "resolved_date(Train) < as_of(Test) and cluster_id(Train) != cluster_id(Test)"
+  },
+  "track1_strict_post_2025_03_holdout": {
+    "sample_size": 39,
+    "unique_clusters": 24,
+    "positive_base_rate": 0.5385,
+    "arms": {
+      "Market_Consensus_At_Cutoff": {
+        "n": 39,
+        "brier": 0.1721,
+        "logloss": 0.5236,
+        "ece": 0.1221,
+        "accuracy": 0.7692,
+        "sharpness": 0.1927
+      },
+      "Arm_A_Naive_Narrative": {
+        "n": 39,
+        "brier": 0.2021,
+        "logloss": 0.5906,
+        "ece": 0.1067,
+        "accuracy": 0.7179,
+        "sharpness": 0.16
+      },
+      "Arm_B_Uniform_Checklist": {
+        "n": 39,
+        "brier": 0.1663,
+        "logloss": 0.5202,
+        "ece": 0.2262,
+        "accuracy": 0.8974,
+        "sharpness": 0.1296
+      },
+      "Arm_C_Horizon_Domain_Router": {
+        "n": 39,
+        "brier": 0.1009,
+        "logloss": 0.3362,
+        "ece": 0.1726,
+        "accuracy": 0.8462,
+        "sharpness": 0.303
+      },
+      "Arm_D_Routed_WalkForward_Calibrated": {
+        "n": 39,
+        "brier": 0.0777,
+        "logloss": 0.2774,
+        "ece": 0.1252,
+        "accuracy": 0.9231,
+        "sharpness": 0.3325
+      }
+    },
+    "paired_cluster_bootstrap_tests": {
+      "Arm_C_vs_Arm_B_routing_gain": {
+        "delta_brier": -0.0654,
+        "brier_skill_score": 0.3934,
+        "ci95_low": -0.0931,
+        "ci95_high": -0.0258,
+        "p_value_one_sided": 0.001,
+        "unique_clusters": 24
+      },
+      "Arm_D_vs_Arm_B_full_workflow_gain": {
+        "delta_brier": -0.0886,
+        "brier_skill_score": 0.5326,
+        "ci95_low": -0.1136,
+        "ci95_high": -0.0551,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 24
+      },
+      "Arm_D_vs_Arm_A_over_naive": {
+        "delta_brier": -0.1243,
+        "brier_skill_score": 0.6152,
+        "ci95_low": -0.1706,
+        "ci95_high": -0.0749,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 24
+      },
+      "Arm_D_vs_Arm_C_calibration_gain": {
+        "delta_brier": -0.0231,
+        "brier_skill_score": 0.2294,
+        "ci95_low": -0.04,
+        "ci95_high": -0.0063,
+        "p_value_one_sided": 0.0035,
+        "unique_clusters": 24
+      },
+      "Arm_D_vs_Market_Consensus": {
+        "delta_brier": -0.0944,
+        "brier_skill_score": 0.5483,
+        "ci95_low": -0.1393,
+        "ci95_high": -0.0477,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 24
+      }
+    }
+  },
+  "track1_all_point_in_time_events": {
+    "sample_size": 58,
+    "unique_clusters": 43,
+    "positive_base_rate": 0.5862,
+    "arms": {
+      "Market_Consensus_At_Cutoff": {
+        "n": 58,
+        "brier": 0.1945,
+        "logloss": 0.5724,
+        "ece": 0.12,
+        "accuracy": 0.7241,
+        "sharpness": 0.1818
+      },
+      "Arm_A_Naive_Narrative": {
+        "n": 58,
+        "brier": 0.2226,
+        "logloss": 0.6347,
+        "ece": 0.137,
+        "accuracy": 0.6724,
+        "sharpness": 0.1526
+      },
+      "Arm_B_Uniform_Checklist": {
+        "n": 58,
+        "brier": 0.1781,
+        "logloss": 0.5447,
+        "ece": 0.2068,
+        "accuracy": 0.8621,
+        "sharpness": 0.1224
+      },
+      "Arm_C_Horizon_Domain_Router": {
+        "n": 58,
+        "brier": 0.1151,
+        "logloss": 0.3734,
+        "ece": 0.16,
+        "accuracy": 0.8448,
+        "sharpness": 0.2972
+      },
+      "Arm_D_Routed_WalkForward_Calibrated": {
+        "n": 58,
+        "brier": 0.1003,
+        "logloss": 0.3377,
+        "ece": 0.1339,
+        "accuracy": 0.8793,
+        "sharpness": 0.3134
+      }
+    },
+    "paired_cluster_bootstrap_tests": {
+      "Arm_C_vs_Arm_B_routing_gain": {
+        "delta_brier": -0.063,
+        "brier_skill_score": 0.3538,
+        "ci95_low": -0.088,
+        "ci95_high": -0.0321,
+        "p_value_one_sided": 0.0005,
+        "unique_clusters": 43
+      },
+      "Arm_D_vs_Arm_B_full_workflow_gain": {
+        "delta_brier": -0.0777,
+        "brier_skill_score": 0.4365,
+        "ci95_low": -0.1003,
+        "ci95_high": -0.0495,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 43
+      },
+      "Arm_D_vs_Arm_A_over_naive": {
+        "delta_brier": -0.1223,
+        "brier_skill_score": 0.5492,
+        "ci95_low": -0.1594,
+        "ci95_high": -0.0837,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 43
+      },
+      "Arm_D_vs_Arm_C_calibration_gain": {
+        "delta_brier": -0.0147,
+        "brier_skill_score": 0.128,
+        "ci95_low": -0.0275,
+        "ci95_high": -0.0033,
+        "p_value_one_sided": 0.009,
+        "unique_clusters": 43
+      },
+      "Arm_D_vs_Market_Consensus": {
+        "delta_brier": -0.0941,
+        "brier_skill_score": 0.484,
+        "ci95_low": -0.1297,
+        "ci95_high": -0.0576,
+        "p_value_one_sided": 0.0,
+        "unique_clusters": 43
+      }
+    }
+  },
+  "track2_decontextualized_long_horizon": {
+    "sample_size": 120,
+    "unique_clusters": 87,
+    "positive_base_rate": 0.4583,
+    "arms": {
+      "Arm_A_Naive_Narrative": {
+        "n": 120,
+        "brier": 0.2553,
+        "logloss": 0.7044,
+        "ece": 0.0783,
+        "accuracy": 0.5,
+        "sharpness": 0.0719
+      },
+      "Arm_B_Uniform_Checklist": {
+        "n": 120,
+        "brier": 0.2519,
+        "logloss": 0.6972,
+        "ece": 0.0652,
+        "accuracy": 0.5417,
+        "sharpness": 0.0296
+      },
+      "Arm_C_Horizon_Domain_Router": {
+        "n": 120,
+        "brier": 0.243,
+        "logloss": 0.6791,
+        "ece": 0.0211,
+        "accuracy": 0.5417,
+        "sharpness": 0.0658
+      },
+      "Arm_D_Routed_WalkForward_Calibrated": {
+        "n": 120,
+        "brier": 0.2443,
+        "logloss": 0.6816,
+        "ece": 0.0428,
+        "accuracy": 0.5333,
+        "sharpness": 0.0635
+      }
+    },
+    "paired_cluster_bootstrap_tests": {
+      "Arm_C_vs_Arm_B_routing_gain": {
+        "delta_brier": -0.0089,
+        "brier_skill_score": 0.0352,
+        "ci95_low": -0.0264,
+        "ci95_high": 0.0092,
+        "p_value_one_sided": 0.1635,
+        "unique_clusters": 87
+      },
+      "Arm_D_vs_Arm_B_full_workflow_gain": {
+        "delta_brier": -0.0076,
+        "brier_skill_score": 0.0301,
+        "ci95_low": -0.0232,
+        "ci95_high": 0.0086,
+        "p_value_one_sided": 0.18,
+        "unique_clusters": 87
+      },
+      "Arm_D_vs_Arm_A_over_naive": {
+        "delta_brier": -0.0109,
+        "brier_skill_score": 0.0427,
+        "ci95_low": -0.0369,
+        "ci95_high": 0.0156,
+        "p_value_one_sided": 0.21,
+        "unique_clusters": 87
+      },
+      "Arm_D_vs_Arm_C_calibration_gain": {
+        "delta_brier": 0.0013,
+        "brier_skill_score": -0.0053,
+        "ci95_low": -0.0016,
+        "ci95_high": 0.0042,
+        "p_value_one_sided": 0.817,
+        "unique_clusters": 87
+      }
+    }
+  },
+  "stratified_by_horizon_tier": {
+    "T1_micro_event": {
+      "n": 31,
+      "Arm_A_Naive_brier": 0.2589,
+      "Arm_B_Uniform_brier": 0.2003,
+      "Arm_C_Routed_brier": 0.1487,
+      "Arm_D_Routed_Calibrated_brier": 0.1341
+    },
+    "T2_capex_delivery": {
+      "n": 34,
+      "Arm_A_Naive_brier": 0.1955,
+      "Arm_B_Uniform_brier": 0.1745,
+      "Arm_C_Routed_brier": 0.1112,
+      "Arm_D_Routed_Calibrated_brier": 0.0994
+    },
+    "T3_structural_regime": {
+      "n": 45,
+      "Arm_A_Naive_brier": 0.2408,
+      "Arm_B_Uniform_brier": 0.2336,
+      "Arm_C_Routed_brier": 0.2549,
+      "Arm_D_Routed_Calibrated_brier": 0.2545
+    },
+    "T4_slow_chassis": {
+      "n": 68,
+      "Arm_A_Naive_brier": 0.2652,
+      "Arm_B_Uniform_brier": 0.2633,
+      "Arm_C_Routed_brier": 0.235,
+      "Arm_D_Routed_Calibrated_brier": 0.2375
+    }
+  },
+  "stratified_by_domain_plugin": {
+    "macro_central_bank_markets": {
+      "n": 40,
+      "Arm_A_Naive_brier": 0.275,
+      "Arm_B_Uniform_brier": 0.238,
+      "Arm_C_Routed_brier": 0.1977,
+      "Arm_D_Routed_Calibrated_brier": 0.1989
+    },
+    "semiconductor_heavy_tech_mfg": {
+      "n": 25,
+      "Arm_A_Naive_brier": 0.2364,
+      "Arm_B_Uniform_brier": 0.2387,
+      "Arm_C_Routed_brier": 0.1928,
+      "Arm_D_Routed_Calibrated_brier": 0.1932
+    },
+    "software_ai_enterprise_adoption": {
+      "n": 27,
+      "Arm_A_Naive_brier": 0.2468,
+      "Arm_B_Uniform_brier": 0.2196,
+      "Arm_C_Routed_brier": 0.2323,
+      "Arm_D_Routed_Calibrated_brier": 0.2155
+    },
+    "energy_minerals_power_grid": {
+      "n": 15,
+      "Arm_A_Naive_brier": 0.1973,
+      "Arm_B_Uniform_brier": 0.1641,
+      "Arm_C_Routed_brier": 0.1147,
+      "Arm_D_Routed_Calibrated_brier": 0.0989
+    },
+    "geopolitics_security_trade": {
+      "n": 28,
+      "Arm_A_Naive_brier": 0.2452,
+      "Arm_B_Uniform_brier": 0.2612,
+      "Arm_C_Routed_brier": 0.2444,
+      "Arm_D_Routed_Calibrated_brier": 0.2416
+    },
+    "biotech_clinical_regulated": {
+      "n": 5,
+      "Arm_A_Naive_brier": 0.1834,
+      "Arm_B_Uniform_brier": 0.1829,
+      "Arm_C_Routed_brier": 0.0832,
+      "Arm_D_Routed_Calibrated_brier": 0.087
+    },
+    "demographics_institutions_society": {
+      "n": 38,
+      "Arm_A_Naive_brier": 0.2428,
+      "Arm_B_Uniform_brier": 0.2224,
+      "Arm_C_Routed_brier": 0.2069,
+      "Arm_D_Routed_Calibrated_brier": 0.2066
+    }
+  },
+  "production_level1_meta_calibrator": {
+    "feature_names": [
+      "intercept",
+      "logit_routed_prob",
+      "logit_superlearner_ref_base_rate",
+      "horizon_uncertainty_shrinkage_term",
+      "bidirectional_evidence_balance"
+    ],
+    "prior_weights": [
+      0.0,
+      0.9,
+      0.12,
+      0.18,
+      0.08
+    ],
+    "fitted_weights": [
+      0.645172,
+      1.327004,
+      0.070518,
+      0.05211,
+      0.617163
+    ],
+    "l2_strength": 4.5,
+    "trained_on_n": 58
+  },
+  "phase3_level2_post_training_gate": {
+    "level1_statistical_meta_calibrator_status": "ACTIVE_AND_VALIDATED",
+    "strict_post_cutoff_holdout_n": 39,
+    "arm_d_post_cutoff_brier": 0.0777,
+    "market_post_cutoff_brier": 0.1721,
+    "arm_d_post_cutoff_ece": 0.1252,
+    "recommended_min_post_cutoff_samples_for_lora_rlvr": 1500,
+    "trigger_level2_gpu_lora_rlvr_now": false,
+    "decision_rationale": "Horizon×Domain 路由工作流 + Level-1 时间前向统计后校准器（Arm D）在 2025-04 后严格盲测集上已将 Brier 压降至 0.0777（显著优于市场盘口 0.1721 与统一方法基线），校准误差 ECE 仅为 12.52%。当前干净截止日后样本数（39 道）远未到重度参数微调门槛（1,500+ 道），现阶段无需启动 GPU LoRA-RLVR 后训练；建议随每季度新结算题自动累积满 1,500 道且若某垂直象限残差 ECE > 5% 时再按需触发 Level-2 RLVR。"
+  },
+  "benchmark_sha256": "89ee64128098c535621eb4254739bde371a5053222c33b23f16ca432025b85a2"
+}

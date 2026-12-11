@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the fourteen analytical figures used in README.md and docs/00-key-insights.md.
 
-Data source: datasets/all_cases_summary.csv (311 works, 22,882 scorable forecasts,
-18,044 decided outcomes) and toolkit/forecast_optimizer.py feature corpus.
+Data source: datasets/all_cases_summary.csv (394 works, 31,661 scorable forecasts,
+25,486 decided outcomes) and toolkit/forecast_optimizer.py feature corpus.
 
 Usage: python3 docs/figures/make_figures.py
 """
