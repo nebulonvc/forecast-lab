@@ -205,17 +205,6 @@
 
 ---
 
-## 演示视频
-
-| 《预测，能否被量化？》精华短版（3 分 49 秒） | 《预测，能否被量化？》完整大课版（1 小时 12 分） |
-| :---: | :---: |
-| [![](media/previews/video1-short-preview.gif)](https://github.com/nebulonvc/forecast-lab/releases/download/v1.1.0/01-short-quantifying-forecasts.mp4) | [![](media/previews/video2-masterclass-preview.gif)](https://github.com/nebulonvc/forecast-lab/releases/download/v1.1.0/02-masterclass-quantifying-forecasts.mp4) |
-| 3 分钟读懂预测实验室的量化实验与核心反常识结论（v1.1 录制版） · [观看 / 下载 1080p](https://github.com/nebulonvc/forecast-lab/releases/download/v1.1.0/01-short-quantifying-forecasts.mp4) | 13 章全景大课：从时代背景与名家故事切入，逐领域复盘命中、翻车与七步实战法 · [观看 / 下载 1080p](https://github.com/nebulonvc/forecast-lab/releases/download/v1.1.0/02-masterclass-quantifying-forecasts.mp4) |
-
-完整 13 章时间轴与双行 SRT 字幕见 [media/README.md](media/README.md)。
-
----
-
 ## 数据驱动的预测方法优化与 Agent 接入（MCP & Skill）
 
 定性归纳出六类有效方法之后，更关键的一步是**用全库实证数据训练一套可计算的预测方法优化模型**，让用户在任何 AI Agent 终端提出判断时，都能根据数据自动完成概率校准、失误扫雷与推理方法寻优。

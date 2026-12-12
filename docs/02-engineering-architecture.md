@@ -89,7 +89,7 @@ stateDiagram-v2
 
 ## 四、并发预算守卫与云端断点续跑时序
 
-在整书或大批量预测运行中（本地 CLI 或 GitHub Actions [`verify-book.yml`](../.github/workflows/verify-book.yml)），系统通过双币种（LLM 人民币上限 + Exa 美元上限）线程安全账本与不可变运行收据保障资金与数据安全：
+在整书或大批量预测运行中（本地 CLI 或 GitHub Actions `verify-book.yml`（内部资料）），系统通过双币种（LLM 人民币上限 + Exa 美元上限）线程安全账本与不可变运行收据保障资金与数据安全：
 
 ```mermaid
 sequenceDiagram
@@ -124,7 +124,7 @@ sequenceDiagram
     E-->>U: 输出精简可审计报告 report.md + summary.json
 ```
 
-如果某次大批量运行因网络波动或时间上限出现个别 `partial / failed` 任务，只需传入 `retry_run_id` 调用 [`prepare_cloud_retry.py`](../toolkit/prepare_cloud_retry.py)：
+如果某次大批量运行因网络波动或时间上限出现个别 `partial / failed` 任务，只需传入 `retry_run_id` 调用 `prepare_cloud_retry.py`（内部资料）：
 - 程序会校验上一轮产物的清单哈希，**只挑选技术未完成（`task_state != completed`）的条目**；
 - 已经完成研究流程（哪怕研究结论是“暂无法判断”）的条目绝不重跑；
 - 恢复预算自动扣减上一轮已消耗与未知预留的金额，两轮账本完整串联保留。

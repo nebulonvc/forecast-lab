@@ -1,11 +1,13 @@
 # 零泄密盲测沙箱、跨度×领域路由工作流与时间前向后校准体系
 
+> **评测范围更新（2026-12-12）**　58 道历史事件题及答案曾随构建脚本公开。旧结果可用于复现和方法比较。此后评测新模型时，这些题按已公开材料处理，需另选未公开题目检验盲测表现。
+
 针对预测算法训练与评测中最核心的三大工程科学问题：
 1. **如何确保训练和检验算法时“模型物理上绝对不知道结果”？**（杜绝预训练权重记忆穿越、旧网页事后编辑与人类手填特征污染）
 2. **先判断“多长时间跨度 × 什么垂直领域”再调用专属推理算子与红队反校验，是否显著优于一套通用方法打天下？**
 3. **现阶段做“轻量时间前向统计后校准（Level-1 Meta-Calibrator）”够不够，何时才需要触发重度大模型后训练（Level-2 LoRA-RLVR）？**
 
-本仓库通过 [`toolkit/forecast_workflow.py`](../toolkit/forecast_workflow.py)、[`toolkit/blind_benchmark_builder.py`](../toolkit/blind_benchmark_builder.py)、[`datasets/blind_backtest_benchmark.json`](../datasets/blind_backtest_benchmark.json) 与 [`datasets/workflow_routing_benchmark.json`](../datasets/workflow_routing_benchmark.json) 实现了完整的三阶段闭环（纯 Python 3.11+ 标准库，零外部依赖）。
+本仓库通过 [`toolkit/forecast_workflow.py`](../toolkit/forecast_workflow.py)、私有语料盲测构建套件与公开聚合指标 [`datasets/workflow_routing_benchmark.json`](../datasets/workflow_routing_benchmark.json) 实现了完整的三阶段闭环（纯 Python 3.11+ 标准库，零外部依赖）。
 
 ---
 

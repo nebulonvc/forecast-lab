@@ -41,7 +41,10 @@ REPO_ROOT = THIS_DIR.parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
-import blind_benchmark_builder as bbb  # noqa: E402
+try:
+    import blind_benchmark_builder as bbb  # noqa: E402
+except ImportError:  # Graceful fallback in public release (where corpus builder stays private)
+    bbb = None  # type: ignore[assignment]
 import forecast_optimizer as fo  # noqa: E402
 
 DEFAULT_BLIND_BENCHMARK_PATH = REPO_ROOT / "datasets" / "blind_backtest_benchmark.json"
@@ -482,7 +485,7 @@ class ArchivistScrubber:
             audit = cls.audit_point_in_time_item(item)
             if not audit["passed"]:
                 raise ValueError(f"Point-in-time leakage detected in {item.get('question_id')}: {audit['violations']}")
-        if verify_hygiene and "anonymized_statement" in item:
+        if verify_hygiene and "anonymized_statement" in item and bbb is not None:
             probe = bbb.probe_anonymized_leakage(
                 f"{item.get('anonymized_statement', '')} {item.get('anonymized_condition', '')}"
             )
@@ -1059,6 +1062,10 @@ class BlindEvaluationSandbox:
 
     def load_benchmark(self, path: Path = DEFAULT_BLIND_BENCHMARK_PATH) -> dict[str, Any]:
         if not path.is_file():
+            if bbb is None:
+                raise FileNotFoundError(
+                    f"Raw blind benchmark dataset not found at {path} (retained in private research corpus)."
+                )
             return bbb.build_and_save_blind_benchmark(repo_root=self.repo_root, out_path=path)
         ds = json.loads(path.read_text(encoding="utf-8"))
         saved_sha = ds.get("dataset_sha256")
@@ -1510,6 +1517,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "probe-leakage":
+        if bbb is None:
+            raise SystemExit("probe-leakage requires private corpus tool toolkit/blind_benchmark_builder.py.")
         txt = args.text
         if args.pub_year is not None:
             txt = bbb.anonymize_historical_claim(txt, args.pub_year)
@@ -1520,6 +1529,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "ablation":
         if args.save:
             rep = save_workflow_benchmark()
+        elif not DEFAULT_BLIND_BENCHMARK_PATH.is_file() and bbb is None and DEFAULT_WORKFLOW_BENCHMARK_PATH.is_file():
+            rep = json.loads(DEFAULT_WORKFLOW_BENCHMARK_PATH.read_text(encoding="utf-8"))
         else:
             rep = BlindEvaluationSandbox().run_full_ablation()
         if args.format == "json":
@@ -1529,6 +1540,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "build-benchmark":
+        if bbb is None:
+            raise SystemExit("build-benchmark requires private corpus tool toolkit/blind_benchmark_builder.py.")
         ds = bbb.build_and_save_blind_benchmark()
         print(json.dumps(ds["summary_counts"], ensure_ascii=False, indent=2))
         return 0

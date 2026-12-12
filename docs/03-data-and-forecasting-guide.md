@@ -1,6 +1,6 @@
 # 数据导读与实战预测指南：怎么看数据，以及怎么自己做预测
 
-面对跨越近五百年的 **339 部独立著作、25,569 条预测、19,954 条明确判定**，如果直接把表格按“严格胜率从高到低”排个名，你几乎一定会得出错误结论。
+面对跨越近五百年的 **394 部独立著作、31,661 条预测、25,486 条明确判定**，如果直接把表格按“严格胜率从高到低”排个名，你几乎一定会得出错误结论。
 
 本指南分为两部分：**上半部分教你如何正确阅读仓库数据（避开排行榜陷阱）**；**下半部分手把手教你如何把最顶尖预测者的思维沉淀为你自己的“七步预测工作流”**。
 
@@ -24,7 +24,7 @@ xychart-beta
 
 - **超短窗（`0–3年`）自带三重顺风**：在途工程惯性、短期政策兑现，以及高达 **57.8%** 的难命题尚未到期（未定）。例如库兹韦尔《奇点更近》(2024) 89.8% 预测尚未到期；苏莱曼《浪潮将至》(2023) 方向命中 81.7% 看似惊艳，其实 `0–3年` 档平均方向命中本来就高达 **74.6%**，其严格胜率（15.0%）反而比同档均值低 19.2 个百分点。
 - **`10–39 年` 才是检验预测真功夫的黄金试金石**：既有充足的已兑现样本，又足以淘汰靠短期热度外推的噪音。
-- **正确读表姿势**：打开 [`datasets/all_cases_summary.csv`](../datasets/all_cases_summary.csv) 时，优先看最后几列的 **`同档超额严格胜率_pp`（$\Delta\text{严格}$）** 和 **`同档低错优势_pp`（$\Delta\text{低错}$）**——正值代表真正跑赢了同时间跨度的同行基准！
+- **正确读表姿势**：打开 `datasets/all_cases_summary.csv`（内部资料） 时，优先看最后几列的 **`同档超额严格胜率_pp`（$\Delta\text{严格}$）** 和 **`同档低错优势_pp`（$\Delta\text{低错}$）**——正值代表真正跑赢了同时间跨度的同行基准！
 
 ### 2. 铁律二：区分“显式期限（`explicit`）”与“隐含窗口（`implicit`）”
 
@@ -42,15 +42,15 @@ xychart-beta
 
 ### 4. 三分钟按需查数导航
 
-- **想看全局谁最稳、各领域基准率是多少** 👉 读 [`docs/reports/panoramic-report.md`](reports/panoramic-report.md) 或用 Excel 打开 [`datasets/all_cases_summary.csv`](../datasets/all_cases_summary.csv)
-- **想看历史上最精彩的 100 次神预测、50 次大师翻车，以及未来 10 年六大领域 180 条跟踪罗盘** 👉 读 [`docs/reports/curated-330-compendium.md`](reports/curated-330-compendium.md) 或查 [`datasets/curated_330_forecasts.csv`](../datasets/curated_330_forecasts.csv)
-- **想深挖某一本具体书（比如《李光耀观天下》《创新者的窘境》《大棋局》）的逐句原话与核验证据** 👉 进入 [`cases/<案例目录>/`](../cases/) 阅读 `REPORT-manual-zh.md` / `REPORT-audit-zh.md` 或 `output/report.md`
+- **想看全局谁最稳、各领域基准率是多少** 👉 读 [`docs/reports/panoramic-report.md`](reports/panoramic-report.md) 或用 Excel 打开 `datasets/all_cases_summary.csv`（内部资料）
+- **想看历史上最精彩的 100 次神预测、50 次大师翻车，以及未来 10 年六大领域 180 条跟踪罗盘** 👉 读 `docs/reports/curated-330-compendium.md`（内部资料） 或查 `datasets/curated_330_forecasts.csv`（内部资料）
+- **想深挖某一本具体书（比如《李光耀观天下》《创新者的窘境》《大棋局》）的逐句原话与核验证据** 👉 进入 `cases/<案例目录>/`（内部资料） 阅读 `REPORT-manual-zh.md` / `REPORT-audit-zh.md` 或 `output/report.md`
 
 ---
 
 ## 第二部分：怎么用这些方法自己做预测？（七步实战闭环）
 
-我们将 170 部著作的成败经验与 [`case-inspired-process.md`](reports/case-inspired-process.md) 合二为一，浓缩为任何人（或你的 AI Agent）都能直接照着执行的 **七步预测法**：
+我们将早期 170 部著作的成败经验与 [`case-inspired-process.md`](reports/case-inspired-process.md) 合二为一，浓缩为任何人（或你的 AI Agent）都能直接照着执行的 **七步预测法**：
 
 ```mermaid
 flowchart LR

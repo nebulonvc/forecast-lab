@@ -10,7 +10,7 @@ description: 创建可证伪预测卡、执行正反双向证据巡检，并按�
 ## 一、新增预测五步检查（调用 `periodic_tracker.py add` 前必查）
 
 1. **六要素齐备**：主体、对象、量词、指标与分母、明确期限、触发条件是否清晰？
-2. **查询同跨度历史基准率**：在 `datasets/all_cases_summary.csv` 或 `datasets/curated_330_forecasts.csv` 检索同领域、同时间跨度的历史胜率与常见死因。
+2. **查询同跨度历史基准率与跨度×领域路由**：优先调用 `route_forecast_workflow`、`query_reference_class` 或 `optimize_forecast`（基于 `datasets/forecast_optimizer_model.json` 预训练校准模型）检索同领域、同时间跨度的历史基准胜率与常见翻车机制。
 3. **双透镜配对**：不仅选定主推理方法（约束账本 / 制度激励 / 地缘底盘 / 功能扩散 / 风险边界 / 条件分支），还必须挂载至少一个反校验视角（如杰文斯反弹、替代供给、政策反制、能力参差）。
 4. **可观测领先指标**：给出无需等到终局、每个季度/半年就能查到数据的 2–3 个先行指标。
 5. **写入并校验**：
